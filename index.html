@@ -256,6 +256,41 @@ tr.clickable:hover td{background:#e8f0fa}
 @media(max-width:650px){.toolbar{gap:6px}.period-nav{min-width:170px}
 #page-finance .table th:nth-child(2),#page-finance .table td:nth-child(2),#page-expenses .table th:nth-child(2),#page-expenses .table td:nth-child(2){display:none}
 .share-btn{width:34px;height:34px}.table td .acts{min-width:0}}
+</style><style>
+/* ===== v4: etiquetas e previsão ===== */
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px;align-items:center}
+.tag{font-size:10.5px;font-weight:650;padding:2px 8px;border-radius:999px;background:#e1ebf7;color:#294967;white-space:nowrap}
+.t-par{background:#fdebd3;color:#8a5413}.t-rec{background:#dbe9f9;color:#1f5aa0}.t-sh{background:#dcf3ea;color:#116b4a}
+.tag-x{border:0;background:#fdebd3;color:#8a5413;border-radius:999px;width:20px;height:20px;cursor:pointer;font-size:10px;line-height:1}
+.fc-box{padding:2px 2px 10px}
+.fc-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.fc-sum>div{background:#e4eefa;border-radius:12px;padding:10px 12px}
+.fc-sum small{display:block;color:var(--muted);font-size:11px}.fc-sum b{font-size:15px}
+.fc-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-bottom:10px}
+.fc-legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.fc-tile{display:flex;flex-direction:column;gap:5px;text-align:left;border:1.5px solid var(--line);background:#f9fbfe;border-radius:13px;padding:11px 12px;cursor:pointer;font:inherit;color:var(--text);transition:border-color .2s,background .2s,transform .08s}
+.fc-tile:hover{background:#fff}.fc-tile:active{transform:scale(.98)}
+.fc-tile.sel{border-color:var(--blue);background:#e4eefa}
+.fc-m{font-size:12px;color:var(--muted);font-weight:650;text-transform:capitalize}
+.fc-t{font-size:15px}
+.fc-tile small{color:var(--muted);font-size:10.5px}
+.fc-bar{display:block;height:7px;border-radius:99px;background:#dde7f3;overflow:hidden}
+.fc-fill{display:flex;height:100%;border-radius:99px;overflow:hidden}
+.fc-fill u{display:block;text-decoration:none}
+.fc-detail{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.fc-dh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap;margin-bottom:8px}
+.fc-dh h3{margin:0;font-size:16px}.fc-dh h3::first-letter{text-transform:uppercase}.fc-dh small{color:var(--muted);font-size:12px}
+.fc-sec{margin-top:10px}
+.fc-sech{display:flex;justify-content:space-between;font-size:12.5px;padding:6px 2px;border-bottom:1px solid var(--line)}
+.fc-sech span{font-weight:700}
+.fc-row{display:flex;gap:10px;align-items:center;padding:9px 4px;border-bottom:1px solid #dae5f2;cursor:pointer}
+.fc-row:hover{background:#e8f0fa}.fc-row.nohover{cursor:default}.fc-row.nohover:hover{background:none}
+.fc-d{font-size:11.5px;color:var(--muted);width:38px;flex:none}
+.fc-n{flex:1;min-width:0;font-size:13px}.fc-n b,.fc-n small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fc-n small{color:var(--muted);font-size:11px}
+.fc-more{font-size:12px;color:var(--muted);padding:8px 4px}
+@media(max-width:650px){.fc-sum{grid-template-columns:1fr 1fr}.fc-sum>div:last-child{grid-column:1/-1}.fc-grid{grid-template-columns:1fr 1fr;gap:8px}}
 </style></head>
 <body>
 <div class="auth" id="auth"><div class="auth-card"><div class="auth-logo">F</div><h1>Finanças</h1>
@@ -282,10 +317,10 @@ tr.clickable:hover td{background:#e8f0fa}
 <div class="period-nav" id="period-nav"><button onclick="shiftPeriod(-1)" aria-label="Período anterior">‹</button><span id="period-label"></span><button onclick="shiftPeriod(1)" aria-label="Próximo período">›</button></div>
 </aside></div></div>
 <p class="mobile-note">Protótipo inicial: dados de teste ficam salvos somente neste navegador. Ainda não há conexão com o Supabase. Para instalar como PWA em tela cheia, esta pasta precisa ser publicada em um endereço HTTPS e aberta no navegador.</p></section>
-<section class="page" id="page-finance"><div class="heading"><div><h1>Financeiro</h1><p>Consulte suas despesas e compromissos.</p></div><div class="toolbar"><select id="fin-mode" onchange="finMode()" aria-label="Período"><option value="mes">Por mês</option><option value="tudo">Todos</option></select><div class="period-nav" id="fin-nav"><button onclick="finShift(-1)" aria-label="Mês anterior">‹</button><span id="fin-label"></span><button onclick="finShift(1)" aria-label="Próximo mês">›</button></div></div></div><div class="card fill"><div class="card-head"><h2 id="finance-title">Previsão de despesas</h2><span class="pill blue" id="finance-count">0 despesas</span></div><div class="scroll"><table class="table"><thead><tr><th>DESCRIÇÃO</th><th>CATEGORIA</th><th>TIPO</th><th>VENCIMENTO</th><th>VALOR</th><th></th></tr></thead><tbody id="finance-table"><tr><td colspan="6" class="empty">Nenhuma despesa cadastrada.</td></tr></tbody></table></div></div></section>
+<section class="page" id="page-finance"><div class="heading"><div><h1>Financeiro</h1><p>Consulte suas despesas e compromissos.</p></div><div class="toolbar"><select id="fin-mode" onchange="finMode()" aria-label="Período"><option value="mes">Por mês</option><option value="previsao">Previsão</option><option value="tudo">Todos</option></select><div class="period-nav" id="fin-nav"><button onclick="finShift(-1)" aria-label="Mês anterior">‹</button><span id="fin-label"></span><button onclick="finShift(1)" aria-label="Próximo mês">›</button></div></div></div><div class="card fill"><div class="card-head"><h2 id="finance-title">Previsão de despesas</h2><span class="pill blue" id="finance-count">0 despesas</span></div><div class="scroll fc-box" id="forecast-box" style="display:none"></div><div class="scroll" id="finance-scroll"><table class="table"><thead><tr><th>DESCRIÇÃO</th><th>CATEGORIA</th><th>TIPO</th><th>VENCIMENTO</th><th>VALOR</th><th></th></tr></thead><tbody id="finance-table"><tr><td colspan="6" class="empty">Nenhuma despesa cadastrada.</td></tr></tbody></table></div></div></section>
 <section class="page" id="page-sharing"><div class="heading"><div><h1>Compartilhados</h1><p>Acompanhe as compras que você compartilhou e as que compartilharam com você.</p></div></div><div class="share-tabs"><button class="active" id="tab-outgoing" onclick="showShareTab('outgoing')">Compartilhei</button><button id="tab-incoming" onclick="showShareTab('incoming')">Compartilharam comigo</button></div><div class="share-panel active" id="share-outgoing"><div class="card fill"><div class="card-head"><h2>Compras que compartilhei</h2><span class="pill blue" id="share-count">0 compartilhamentos</span></div><div class="scroll"><table class="table"><thead><tr><th>DESPESA</th><th>COM</th><th>CATEGORIA</th><th>DIVISÃO</th><th>PARTE</th><th>STATUS</th></tr></thead><tbody id="share-table"><tr><td colspan="6" class="empty">Nenhuma despesa compartilhada ainda.</td></tr></tbody></table></div></div></div><div class="share-panel" id="share-incoming"><div class="card fill"><div class="card-head"><h2>Compras compartilhadas comigo</h2><span class="pill blue" id="incoming-count">0 recebidas</span></div><div class="scroll"><table class="table"><thead><tr><th>DESPESA</th><th>DE</th><th>CATEGORIA</th><th>SUA PARTE</th><th>RESPOSTA</th></tr></thead><tbody id="incoming-table"><tr><td colspan="5" class="empty">Nenhuma compra compartilhada com você ainda.</td></tr></tbody></table></div></div></div><div class="notice" style="margin-top:16px">Esta demonstração registra os compartilhamentos feitos por você neste navegador. A visualização de compras recebidas de outra conta será ativada quando conectarmos os dois usuários ao Supabase, com acesso restrito a cada despesa compartilhada.</div></section>
 <section class="page" id="page-registrations"><div class="heading"><div><h1>Cadastros</h1><p>Toque em uma opção para ver os itens cadastrados.</p></div></div><div class="acc" id="acc"></div></section>
-<section class="page" id="page-import"><div class="heading"><div><h1>Importar fatura</h1><p>Envie o arquivo da fatura do cartão e escolha o que importar.</p></div></div><div class="card fill"><div class="notice warning imp-nocard" id="imp-nocard"><span>Para importar uma fatura, cadastre pelo menos um cartão.</span><button class="btn" onclick="openCard()">＋ Cadastrar cartão</button></div><div class="imp-top"><div class="field"><label for="imp-file">Arquivos da fatura (PDF, CSV ou OFX) — pode escolher vários</label><input type="file" id="imp-file" accept=".pdf,.csv,.ofx,.txt,application/pdf,text/csv" multiple onchange="onImportFile(this)"></div></div><div class="imp-meta" id="imp-meta"></div><div class="scroll" id="imp-list"></div><div class="imp-foot"><label class="imp-all"><input type="checkbox" id="imp-all" checked onchange="impAll(this.checked)"> Selecionar todas</label><span class="muted" id="imp-sum"></span><button class="btn" id="imp-go" onclick="importGo()" disabled>Importar</button></div></div></section>
+<section class="page" id="page-import"><div class="heading"><div><h1>Importar fatura</h1><p>Envie o arquivo da fatura do cartão e escolha o que importar.</p></div></div><div class="card fill"><div class="notice warning imp-nocard" id="imp-nocard"><span>Para importar uma fatura, cadastre pelo menos um cartão.</span><button class="btn" onclick="openCard()">＋ Cadastrar cartão</button></div><div class="imp-top"><div class="field"><label for="imp-file">Arquivos da fatura (PDF, CSV ou OFX) — pode escolher vários</label><input type="file" id="imp-file" accept=".pdf,.csv,.ofx,.txt,application/pdf,text/csv" multiple onchange="onImportFile(this)"></div></div><div class="imp-meta" id="imp-meta"></div><label class="imp-all" id="imp-future-wrap" style="display:none;margin:2px 0 8px"><input type="checkbox" id="imp-future" checked> Lançar automaticamente as parcelas que faltam nos próximos meses</label><div class="scroll" id="imp-list"></div><div class="imp-foot"><label class="imp-all"><input type="checkbox" id="imp-all" checked onchange="impAll(this.checked)"> Selecionar todas</label><span class="muted" id="imp-sum"></span><button class="btn" id="imp-go" onclick="importGo()" disabled>Importar</button></div></div></section>
 <section class="page" id="page-cards"><div class="heading"><div><h1>Cartões</h1><p>Gerencie seus cartões cadastrados.</p></div><button class="btn" onclick="openCard()">＋ Novo cartão</button></div><div class="card fill"><div class="scroll"><table class="table"><thead><tr><th>NOME</th><th>BANCO</th><th>FINAL</th><th>FECHAMENTO</th><th>VENCIMENTO</th></tr></thead><tbody id="cards-table"><tr><td colspan="5" class="empty">Nenhum cartão cadastrado.</td></tr></tbody></table></div></div></section>
 <section class="page" id="page-people"><div class="heading"><div><h1>Pessoas</h1><p>Cadastre pessoas antes de compartilhar despesas.</p></div><button class="btn" onclick="openPerson()">＋ Nova pessoa</button></div><div class="card fill"><div class="scroll"><table class="table"><thead><tr><th>NOME</th><th>E-MAIL</th><th>VÍNCULO</th><th>STATUS</th></tr></thead><tbody id="people-table"><tr><td colspan="4" class="empty">Nenhuma pessoa cadastrada.</td></tr></tbody></table></div></div></section>
 <section class="page" id="page-categories"><div class="heading"><div><h1>Categorias</h1><p>Organize suas despesas.</p></div><button class="btn" onclick="openCategory()">＋ Nova categoria</button></div><div class="card fill"><div id="category-list" class="menu-grid scroll"></div></div></section>
@@ -596,11 +631,19 @@ function finishImport(rows,fixedSign,txt){impDetected=detectCard(txt||'');
   $('imp-meta').textContent=buys.length+' compras encontradas'+(ign?' • '+ign+(ign===1?' pagamento/crédito ignorado':' pagamentos/créditos ignorados'):'');
   renderImport();
 }
+function detectInst(desc){
+  let s=String(desc||''),m=s.match(/\bparc(?:ela)?\.?\s*(\d{1,2})\s*(?:\/|de)\s*(\d{1,2})\b/i)||s.match(/\((\d{1,2})\s*\/\s*(\d{1,2})\)/)||s.match(/\b(\d{1,2})\s*\/\s*(\d{1,2})\s*$/);
+  if(!m)return null;let no=+m[1],tot=+m[2];if(!(tot>=2&&tot<=60&&no>=1&&no<=tot))return null;
+  let clean=s.replace(m[0],'').replace(/\s*[-–]\s*$/,'').replace(/\s+/g,' ').trim();
+  return {no:no,total:tot,clean:clean||s};
+}
+function instTag(r,i){return r.inst?'<div class="tags"><span class="tag t-par">Parcela '+r.inst.no+'/'+r.inst.total+(r.inst.total>r.inst.no?' · faltam '+(r.inst.total-r.inst.no):' · última')+'</span><button class="tag-x" onclick="impNoInst('+i+')" title="Não é parcelada" aria-label="Não é parcelada">✕</button></div>':''}
+function impNoInst(i){impRows[i].inst=null;renderImport()}
 function renderImport(){
   let box=$('imp-list'),st=box.scrollTop;
   if(!impRows.length){box.innerHTML='<div class="empty"><div style="font-size:30px">⇪</div><b>Nenhuma fatura carregada.</b>'+(cards.length?'Envie a fatura em PDF, CSV ou OFX. O arquivo é lido no seu aparelho. Na hora de importar, você escolhe o cartão.':'Cadastre um cartão para liberar a importação de faturas.')+'<br><button class="link" onclick="downloadSample()">Baixar arquivo de exemplo</button></div>'}
-  else box.innerHTML=impRows.map(function(r,i){return '<div class="imp-row'+(r.dup?' dup':'')+'"><input type="checkbox" '+(r.checked?'checked':'')+' onchange="impToggle('+i+',this.checked)" aria-label="Importar '+esc(r.desc)+'"><div class="imp-main"><b>'+esc(r.desc)+'</b><small>'+dateFmt(r.date)+(r.dup?' • já importada':'')+(r.personId?' • com '+esc(personName(r.personId)):'')+'</small></div><select onchange="impCat('+i+',this.value)" aria-label="Categoria">'+categories.map(function(c){return '<option'+(c===r.cat?' selected':'')+'>'+esc(c)+'</option>'}).join('')+'</select><b class="amount">'+money(r.v)+'</b><span class="acts">'+impRcptBtn(i)+impShareBtn(i)+'</span></div>'}).join('');
-  box.scrollTop=st;updateImportFoot();
+  else box.innerHTML=impRows.map(function(r,i){return '<div class="imp-row'+(r.dup?' dup':'')+'"><input type="checkbox" '+(r.checked?'checked':'')+' onchange="impToggle('+i+',this.checked)" aria-label="Importar '+esc(r.desc)+'"><div class="imp-main"><b>'+esc(r.desc)+'</b><small>'+dateFmt(r.date)+(r.dup?' • já importada':'')+(r.personId?' • com '+esc(personName(r.personId)):'')+'</small>'+instTag(r,i)+'</div><select onchange="impCat('+i+',this.value)" aria-label="Categoria">'+categories.map(function(c){return '<option'+(c===r.cat?' selected':'')+'>'+esc(c)+'</option>'}).join('')+'</select><b class="amount">'+money(r.v)+'</b><span class="acts">'+impRcptBtn(i)+impShareBtn(i)+'</span></div>'}).join('');
+  box.scrollTop=st;$('imp-future-wrap').style.display=impRows.some(function(r){return r.inst})?'flex':'none';updateImportFoot();
 }
 function impToggle(i,v){impRows[i].checked=v;updateImportFoot()}
 function impCat(i,v){impRows[i].cat=v}
@@ -707,10 +750,13 @@ function openExpense(){
    '<div class="field"><label id="e-date-label">Vencimento *</label><input id="e-date" type="date" required value="'+new Date().toISOString().slice(0,10)+'" oninput="previewExpense()"></div>'+
    '<div class="field" id="installment-field" style="display:none"><label id="e-n-label">Quantidade de parcelas</label><input id="e-installments" type="number" min="2" max="60" value="2" oninput="previewExpense()"></div>'+
    '<div class="field"><label>Cartão</label><select id="e-card">'+cardOpts+'</select></div>'+
+   '<div class="field"><label>Compartilhar com</label><select id="e-person" onchange="togglePersonSplit(this)"><option value="">Ninguém (só eu)</option>'+people.map(function(p){return '<option value="'+p.id+'">'+esc(p.name)+'</option>'}).join('')+'</select></div>'+
+   '<div class="field" id="e-split-field" style="display:none"><label>Divisão</label><select id="e-split"><option value="full">Inteira da pessoa</option><option value="half">Meio a meio comigo</option></select></div>'+
    '<div class="field wide"><div class="notice" id="e-preview" style="display:none"></div></div>'+
    '<div class="field wide"><label>Observação *</label><textarea id="e-note" required placeholder="Informe detalhes para identificar corretamente a compra."></textarea><small>Campo obrigatório, inclusive para evitar compartilhamentos acidentais.</small></div></form>',
    '<button class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn" onclick="saveExpense()">Salvar despesa</button>',true);
 }
+function togglePersonSplit(sel){let f=$('e-split-field');if(f)f.style.display=sel.value?'block':'none'}
 function toggleInstallments(){
   let t=$('e-type').value;$('installment-field').style.display=t==='avista'?'none':'block';
   $('e-value-label').textContent=t==='parcelada'?'Valor total (R$) *':t==='recorrente'?'Valor mensal (R$) *':'Valor (R$) *';
@@ -741,6 +787,8 @@ function saveExpense(){
   if(!desc||!note||!value||!date){toast('Preencha descrição, categoria, observação, valor e vencimento.');return}
   let rows=expenseRows({desc:desc,note:note,cat:$('e-cat').value,type:type,value:value,date:date,n:n,card:$('e-card').value});
   rows.slice().reverse().forEach(function(r){expenses.unshift(r)});
+  let pid=$('e-person')?Number($('e-person').value)||null:null;
+  if(pid){let b=Date.now()+777,sp=$('e-split').value;rows.forEach(function(r,i){shared.push({id:b+i,batchId:b,expenseId:r.id,personId:pid,split:sp,when:new Date().toISOString()})})}
   fin.mode='mes';let p=dparts(rows[0].date);fin.y=p.y;fin.m=p.m;
   save();closeModal();toast(rows.length===1?'Despesa cadastrada com sucesso.':rows.length+(type==='parcelada'?' parcelas criadas.':' lançamentos mensais criados.'));
 }
@@ -750,14 +798,57 @@ const fin={mode:'mes',y:_today.getFullYear(),m:_today.getMonth()};
 function finMode(){fin.mode=$('fin-mode').value;renderFinance()}
 function finShift(d){let t=new Date(fin.y,fin.m+d,1);fin.y=t.getFullYear();fin.m=t.getMonth();renderFinance()}
 function rowActs(id){return '<span class="acts">'+rcptBtn(id)+shareBtn(id)+'</span>'}
-function expenseRowHTML(e,extra){return '<tr class="clickable" onclick="openExpenseDetail('+e.id+')"><td><b>'+esc(e.desc)+'</b><br><small class="muted">'+esc(e.note)+'</small></td><td>'+esc(e.cat)+'</td>'+extra+'</tr>'}
+function tagsHTML(e){
+  let t=[];
+  if(e.type==='parcelada'){let left=(e.installments||1)-(e.installmentNo||1);t.push('<span class="tag t-par">Parcela '+(e.installmentNo||1)+'/'+e.installments+(left>0?' · faltam '+left:' · última')+'</span>')}
+  else if(e.type==='recorrente')t.push('<span class="tag t-rec">Recorrente</span>');
+  let s=anyShare(e);
+  if(s){let p=people.find(function(x){return x.id===s.personId}),nm=p?p.name:'pessoa';t.push('<span class="tag t-sh">'+(s.split==='half'?'50% com '+esc(nm):'Inteira: '+esc(nm))+(s.status==='pending'?' · aguardando aceite':'')+'</span>')}
+  return t.length?'<div class="tags">'+t.join('')+'</div>':'';
+}
+function expenseRowHTML(e,extra){return '<tr class="clickable" onclick="openExpenseDetail('+e.id+')"><td><b>'+esc(e.desc)+'</b><br><small class="muted">'+esc(e.note)+'</small>'+tagsHTML(e)+'</td><td>'+esc(e.cat)+'</td>'+extra+'</tr>'}
 function renderFinance(){
   if(!$('fin-mode'))return;
+  $('fin-mode').value=fin.mode;
+  let fcOn=fin.mode==='previsao';$('forecast-box').style.display=fcOn?'block':'none';$('finance-scroll').style.display=fcOn?'none':'';
+  if(fcOn){$('fin-nav').style.display='none';$('finance-title').textContent='Previsão dos próximos 12 meses';renderForecast();return}
   let list=expenses.filter(function(e){let p=dparts(e.date);return fin.mode==='tudo'||(p.y===fin.y&&p.m===fin.m)}).sort(function(a,b){return String(a.date).localeCompare(String(b.date))});
-  $('fin-mode').value=fin.mode;$('fin-nav').style.display=fin.mode==='tudo'?'none':'flex';$('fin-label').textContent=monthLabel(fin.y,fin.m);
+  $('fin-nav').style.display=fin.mode==='tudo'?'none':'flex';$('fin-label').textContent=monthLabel(fin.y,fin.m);
   $('finance-title').textContent=fin.mode==='tudo'?'Todas as despesas':'Despesas de '+monthLabel(fin.y,fin.m);
   $('finance-count').textContent=list.length+(list.length===1?' despesa':' despesas')+' • '+money(list.reduce(function(s,e){return s+e.value},0));
   $('finance-table').innerHTML=list.map(function(e){return expenseRowHTML(e,'<td>'+typeName(e)+'</td><td>'+dateFmt(e.date)+'</td><td class="amount">'+money(e.value)+'</td><td>'+rowActs(e.id)+'</td>')}).join('')||'<tr><td colspan="6" class="empty">'+(fin.mode==='tudo'?'Nenhuma despesa cadastrada.':'Nenhuma despesa em '+monthLabel(fin.y,fin.m)+'.')+'</td></tr>';
+}
+const fc={sel:null};
+function monthKey(ds){let p=dparts(ds);return p.y+'-'+String(p.m+1).padStart(2,'0')}
+function monthShort(y,m){return new Date(y,m,1).toLocaleDateString('pt-BR',{month:'short'}).replace('.','')+'/'+String(y).slice(2)}
+function fcSelect(k){fc.sel=k;renderForecast()}
+function fcOpenMonth(k){let p=k.split('-');fin.mode='mes';fin.y=Number(p[0]);fin.m=Number(p[1])-1;renderFinance()}
+function fcRow(e){return '<div class="fc-row" onclick="openExpenseDetail('+e.id+')"><span class="fc-d">'+dateFmt(e.date).slice(0,5)+'</span><span class="fc-n"><b>'+esc(e.type==='parcelada'?baseDesc(e.desc):e.desc)+'</b>'+(e.type==='parcelada'?'<small>Parcela '+e.installmentNo+'/'+e.installments+'</small>':'')+'</span><b class="amount">'+money(e.value)+'</b></div>'}
+function fcSection(title,items,limit){
+  if(!items.length)return '';
+  let sum=items.reduce(function(s,e){return s+e.value},0),shown=items.slice(0,limit||50);
+  return '<div class="fc-sec"><div class="fc-sech"><b>'+title+'</b><span>'+money(_r2(sum))+'</span></div>'+shown.map(fcRow).join('')+(items.length>shown.length?'<div class="fc-more">e mais '+(items.length-shown.length)+' lançamentos</div>':'')+'</div>';
+}
+function renderForecast(){
+  let box=$('forecast-box'),ms=[];
+  for(let i=0;i<12;i++){let d=new Date(_today.getFullYear(),_today.getMonth()+i,1);ms.push({y:d.getFullYear(),m:d.getMonth(),key:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')})}
+  let data={};ms.forEach(function(x){data[x.key]={rec:0,par:0,avu:0,items:[]}});
+  expenses.forEach(function(e){if(!e.date)return;let d=data[monthKey(e.date)];if(!d)return;d[e.type==='recorrente'?'rec':e.type==='parcelada'?'par':'avu']+=e.value;d.items.push(e)});
+  let tot=0,max=1,best=null;
+  ms.forEach(function(x){let d=data[x.key];d.total=_r2(d.rec+d.par+d.avu);tot+=d.total;if(d.total>max)max=d.total;if(!best||d.total>data[best].total)best=x.key});
+  if(!fc.sel||!data[fc.sel])fc.sel=ms[0].key;
+  $('finance-count').textContent='12 meses • '+money(_r2(tot));
+  let bm=ms.find(function(x){return x.key===best}),sel=data[fc.sel],selM=ms.find(function(x){return x.key===fc.sel});
+  let html='<div class="fc-sum"><div><small>Previsão (12 meses)</small><b>'+money(_r2(tot))+'</b></div><div><small>Média por mês</small><b>'+money(_r2(tot/12))+'</b></div><div><small>Maior mês</small><b>'+monthShort(bm.y,bm.m)+' · '+money(data[best].total)+'</b></div></div>'+
+   '<div class="fc-legend"><span><i style="background:#2867b2"></i>Recorrentes</span><span><i style="background:#e08a1e"></i>Parceladas</span><span><i style="background:#8fa3bd"></i>Avulsas</span></div><div class="fc-grid">'+
+   ms.map(function(x,i){let d=data[x.key];return '<button class="fc-tile'+(x.key===fc.sel?' sel':'')+'" onclick="fcSelect(\''+x.key+'\')"><span class="fc-m">'+monthShort(x.y,x.m)+(i===0?' · atual':'')+'</span><b class="fc-t">'+money(d.total)+'</b><span class="fc-bar"><i class="fc-fill" style="width:'+(d.total/max*100)+'%"><u style="flex:'+d.rec+';background:#2867b2"></u><u style="flex:'+d.par+';background:#e08a1e"></u><u style="flex:'+d.avu+';background:#8fa3bd"></u></i></span><small>'+d.items.length+(d.items.length===1?' lançamento':' lançamentos')+'</small></button>'}).join('')+'</div>';
+  let cs={};sel.items.forEach(function(e){let k=e.card||'';cs[k]=cs[k]||{v:0,n:0};cs[k].v+=e.value;cs[k].n++});
+  let cardRows=Object.keys(cs).map(function(k){let c=cards.find(function(x){return String(x.id)===k}),x=cs[k];return '<div class="fc-row nohover"><span class="fc-n"><b>'+(c?esc(c.name)+(c.last4?' •••• '+esc(c.last4):''):'Sem cartão / dinheiro')+'</b><small>'+x.n+(x.n===1?' lançamento':' lançamentos')+'</small></span><b class="amount">'+money(_r2(x.v))+'</b></div>'}).join('');
+  let byDate=function(a,b){return String(a.date).localeCompare(String(b.date))},rec=sel.items.filter(function(e){return e.type==='recorrente'}).sort(byDate),par=sel.items.filter(function(e){return e.type==='parcelada'}).sort(byDate),avu=sel.items.filter(function(e){return e.type!=='recorrente'&&e.type!=='parcelada'}).sort(byDate),
+      recv=_r2(sel.items.reduce(function(s,e){return s+recvOf(e)},0));
+  html+='<div class="fc-detail"><div class="fc-dh"><div><h3>'+monthLabel(selM.y,selM.m)+'</h3><small>'+(sel.items.length?'Total '+money(sel.total)+(recv>0?' • a receber '+money(recv)+' • você paga '+money(_r2(sel.total-recv)):''):'')+'</small></div><button class="btn ghost mini" onclick="fcOpenMonth(\''+fc.sel+'\')">Ver lançamentos do mês</button></div>'+
+   (sel.items.length?(cardRows?'<div class="fc-sec"><div class="fc-sech"><b>Faturas por cartão</b></div>'+cardRows+'</div>':'')+fcSection('Recorrentes',rec)+fcSection('Parceladas',par)+fcSection('Avulsas',avu,15):'<div class="empty">Nada lançado para este mês ainda.</div>')+'</div>';
+  let st=box.scrollTop;box.innerHTML=html;box.scrollTop=st;
 }
 function renderExpensesTable(){
   $('expenses-table').innerHTML=expenses.slice().sort(function(a,b){return String(b.date).localeCompare(String(a.date))}).map(function(e){let s=anyShare(e);return expenseRowHTML(e,'<td>'+typeName(e)+'</td><td class="amount">'+money(e.value)+'</td><td>'+(s?stPill(s.status):'<span class="pill">Privada</span>')+' '+rowActs(e.id)+'</td>')}).join('')||'<tr><td colspan="5" class="empty">Nenhuma despesa cadastrada.</td></tr>';
@@ -825,6 +916,7 @@ function openExpenseDetail(id){
   let e=expenses.find(function(x){return x.id===id});if(!e)return;detailId=id;
   let card=cards.find(function(c){return String(c.id)===String(e.card)}),sh=shared.filter(function(s){return s.expenseId===id}),
       lines=[['Descrição',e.desc],['Categoria',e.cat],['Tipo',typeName(e)],['Valor',money(e.value)],['Vencimento',dateFmt(e.date)],['Cartão',card?card.name+(card.last4?' •••• '+card.last4:''):'Sem cartão / dinheiro'],['Observação',e.note||'—']];
+  if(e.type==='parcelada'){let left=(e.installments||1)-(e.installmentNo||1),rest=expenses.filter(function(x){return x.seriesId&&x.seriesId===e.seriesId&&x.installmentNo>e.installmentNo}).reduce(function(s,x){return s+x.value},0);lines.splice(3,0,['Parcelas',(e.installmentNo||1)+' de '+e.installments+(left>0?' • faltam '+left+(rest?' ('+money(_r2(rest))+')':''):' • última parcela')])}
   let rows=lines.map(function(l){return '<div class="summary-line"><span>'+l[0]+'</span><strong>'+esc(l[1])+'</strong></div>'}).join('');
   rows+=sh.map(function(s){let p=people.find(function(x){return x.id===s.personId}),st=!s.status?(CLOUD?'enviando…':'compartilhada'):s.status==='accepted'?'aceita':s.status==='pending'?'aguardando aceite':'recusada';return '<div class="summary-line"><span>Compartilhada com</span><strong>'+esc(p?p.name:(s.recipientEmail||'—'))+' • '+(s.split==='half'?'meio a meio':'inteira')+' • '+money(s.split==='half'?_r2(e.value/2):e.value)+' • '+st+'</strong></div>'}).join('');
   let rc=e.receipt?'<img id="rc-img" class="rc-img" alt="Comprovante"><div class="rc-actions"><button class="btn ghost" onclick="attachReceipt('+id+')">Trocar foto</button><button class="btn ghost" onclick="removeReceipt('+id+')">Remover foto</button></div>':'<button class="btn ghost" onclick="attachReceipt('+id+')">'+RC_ICON+' Anexar foto do comprovante</button>';
@@ -944,8 +1036,10 @@ function finishImport(rows,txt,nFiles){
   if(!rows||!rows.length){impRows=[];renderImport();$('imp-meta').textContent='';toast('Não encontrei compras neste arquivo. Use CSV, OFX ou PDF com data, descrição e valor.');return}
   let buys=rows.filter(function(r){return r.v>0}),ign=rows.length-buys.length;
   impRows=buys.map(function(r){
-    let dup=expenses.some(function(e){return e.date===r.date&&e.desc===r.desc&&Math.abs(e.value-r.v)<0.005});
-    return {date:r.date,desc:r.desc,v:r.v,cat:guessCat(r.desc),dup:dup,checked:!dup,src:r.src};
+    let inst=detectInst(r.desc),
+        dup=expenses.some(function(e){return e.date===r.date&&e.desc===r.desc&&Math.abs(e.value-r.v)<0.005})||
+            (inst&&expenses.some(function(e){return e.type==='parcelada'&&baseDesc(e.desc)===inst.clean&&e.installments===inst.total&&e.installmentNo===inst.no&&Math.abs(e.value-r.v)<0.01}));
+    return {date:r.date,desc:r.desc,v:r.v,cat:guessCat(r.desc),dup:dup,checked:!dup,src:r.src,inst:inst};
   });
   impRows.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});
   $('imp-meta').textContent=buys.length+' compras encontradas'+(nFiles>1?' em '+nFiles+' arquivos':'')+(ign?' • '+ign+(ign===1?' pagamento/crédito ignorado':' pagamentos/créditos ignorados'):'');
@@ -953,18 +1047,21 @@ function finishImport(rows,txt,nFiles){
 }
 async function doImport(cid){
   let sel=impRows.filter(function(r){return r.checked});if(!sel.length)return;
-  let c=cards.find(function(x){return String(x.id)===String(cid)}),cn=c?c.name+(c.last4?' •••• '+c.last4:''):'',sh=0,fail=0;
+  let c=cards.find(function(x){return String(x.id)===String(cid)}),cn=c?c.name+(c.last4?' •••• '+c.last4:''):'',sh=0,fail=0,fut=0,future=$('imp-future')&&$('imp-future').checked;
   impLast=String(cid);$('imp-go').disabled=true;
-  let base=Date.now();
+  let base=Date.now(),extra=base+100000,sid=base+200000;
   for(let i=0;i<sel.length;i++){
-    let r=sel[i],id=base+i,e={id:id,desc:r.desc,note:'Importada da fatura'+(cn?' • '+cn:''),cat:r.cat,value:_r2(r.v),date:r.date,type:'avista',installments:1,installmentNo:1,seriesId:null,card:String(cid),created:new Date().toISOString()};
+    let r=sel[i],id=base+i,inst=r.inst,note='Importada da fatura'+(cn?' • '+cn:''),
+        e={id:id,desc:inst?inst.clean+' ('+inst.no+'/'+inst.total+')':r.desc,note:note,cat:r.cat,value:_r2(r.v),date:r.date,type:inst?'parcelada':'avista',installments:inst?inst.total:1,installmentNo:inst?inst.no:1,seriesId:inst?id:null,card:String(cid),created:new Date().toISOString()};
     if(r.receipt){try{e.receipt=await storeReceipt(id,r.receipt)}catch(err){fail++}}
-    expenses.unshift(e);
-    if(r.personId&&people.some(function(p){return p.id===r.personId})){shared.push({id:base+5000+i,batchId:base+5000+i,expenseId:id,personId:r.personId,split:r.split||'full',when:new Date().toISOString()});sh++}
+    let group=[e];
+    if(inst&&future){for(let k=inst.no+1;k<=inst.total;k++){group.push({id:extra++,desc:inst.clean+' ('+k+'/'+inst.total+')',note:'Parcela futura • '+note,cat:r.cat,value:_r2(r.v),date:monthAdd(r.date,k-inst.no),type:'parcelada',installments:inst.total,installmentNo:k,seriesId:id,card:String(cid),created:new Date().toISOString()});fut++}}
+    group.slice().reverse().forEach(function(x){expenses.unshift(x)});
+    if(r.personId&&people.some(function(p){return p.id===r.personId})){let b=sid;group.forEach(function(x){shared.push({id:sid++,batchId:b,expenseId:x.id,personId:r.personId,split:r.split||'full',when:new Date().toISOString()})});sh++}
   }
   let n=sel.length,last=sel[sel.length-1];if(last){let p=dparts(last.date);fin.mode='mes';fin.y=p.y;fin.m=p.m}
   impRows=[];$('imp-file').value='';$('imp-meta').textContent='';renderImport();save();showPage('finance');
-  toast(n+(n===1?' despesa importada':' despesas importadas')+(sh?' • '+sh+(sh===1?' compartilhada':' compartilhadas'):'')+(fail?' • '+fail+' foto(s) não enviadas':'')+'.');
+  toast(n+(n===1?' despesa importada':' despesas importadas')+(fut?' • '+fut+(fut===1?' parcela futura lançada':' parcelas futuras lançadas'):'')+(sh?' • '+sh+(sh===1?' compartilhada':' compartilhadas'):'')+(fail?' • '+fail+' foto(s) não enviadas':'')+'.');
 }
 
 /* ===== Supabase: login, sincronização, convites e aceite ===== */
